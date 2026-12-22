@@ -10,7 +10,6 @@
 :root[data-theme=dark]{--bg:#181818;--p:#222;--t:#f4f4f4;--m:#999;--l:#4a4a4a;--f:#3d3d3d;color-scheme:dark}
 *{box-sizing:border-box;margin:0}body{background:var(--bg);color:var(--t);font:13px/1.45 'Inter Tight',system-ui,sans-serif}
 header{display:flex;gap:6px;align-items:center;padding:10px 14px;background:var(--p);border-bottom:1px solid var(--l)}header b{font:italic 400 28px 'Instrument Serif',serif}header em{font-style:normal;background:var(--a);color:#000;padding:3px 10px;transform:rotate(-4deg)}
-main{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));align-items:start}
 section{background:var(--p);padding:14px;border-bottom:1px solid var(--l);border-right:1px solid var(--l)}
 h2{font:400 21px 'Instrument Serif',serif;margin-bottom:8px}
 canvas{display:block;width:100%;touch-action:none}#flat{border:1px solid var(--l)}small{color:var(--m)}
@@ -22,29 +21,32 @@ button,input[type=file]{font:inherit;color:var(--t);background:var(--f);border:1
 button{margin-top:8px}.pri{background:var(--a);color:#000;font-weight:600}button:disabled{opacity:.45}
 .ic{display:grid;grid-template-columns:repeat(6,1fr);margin-top:8px}.ic button{margin:0 -1px 0 0;border-radius:0;padding:8px 0}.ic svg{display:block;margin:auto;width:20px;height:20px;fill:currentColor}
 #paper{box-shadow:0 2px 10px #0004}.z{display:flex;gap:6px}
+
+body{display:grid;grid:56px minmax(0,1fr)/280px minmax(0,1fr) 300px;height:100%;overflow:hidden}html{height:100%}
+header{grid-column:1/-1}main{display:contents}
+aside,.c{overflow:auto;min-height:0;min-width:0}aside{background:var(--p)}.l{border-right:1px solid var(--l)}.rt{border-left:1px solid var(--l)}
+aside section{border-right:0}.c{padding:20px}.c>div{max-width:900px;margin:0 auto 20px}.c section{border:1px solid var(--l)}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}#flat{max-height:58vh;width:auto;max-width:100%;margin:auto}
+aside label{grid-template-columns:88px minmax(0,1fr)}
+@media(max-width:900px){body{display:block;height:auto;overflow:visible}main{display:flex;flex-direction:column}aside,.c{overflow:visible}.c{padding:0}.c>div{margin:0}.pair{grid-template-columns:1fr}.l{order:1}.c{order:2}.rt{order:3}}
+select{font:inherit;color:var(--t);background:var(--f);border:1px solid var(--l);border-radius:99px;padding:7px 11px;width:100%}
 </style></head><body><header><b>Form</b><em>Emboss studio</em></header><main>
-<div>
-<section><h2>Arte em SVG</h2><input type="file" id="file" accept=".svg,image/svg+xml">
-<p><label style="display:block"><input type="checkbox" id="white" checked> Ignorar partes brancas</label></p></section>
-<section><h2>Posição no cartão</h2><canvas id="flat"></canvas><small>Arraste a arte com o dedo.</small><div class="ic" id="al"></div><div id="pos"></div></section>
-</div>
-<div>
-<section><h2>Prévia no papel</h2><p>Frente (alto-relevo)</p><canvas id="paper"></canvas><label>Foto da frente<input type="file" id="photo" accept="image/*"></label><button id="nophoto" hidden>Remover foto da frente</button><p style="margin-top:14px">Verso (baixo-relevo)</p><canvas id="paperb" style="box-shadow:0 2px 10px #0004"></canvas><label>Foto do verso<input type="file" id="photob" accept="image/*"></label><button id="nophotob" hidden>Remover foto do verso</button><small>Use a foto de frente, recortada nas bordas do cartão. A prévia é uma simulação.</small></section>
-<section><h2>Placas em 3D</h2><canvas id="view" height="300"></canvas><small>Um dedo gira. Dois dedos aproximam e movem.</small><div class="z"><button id="zo" aria-label="Afastar">−</button><button id="zr">Repor vista</button><button id="zi" aria-label="Aproximar">+</button></div></section>
-<section><h2>Medidas (mm)</h2><div id="dim"></div></section>
-<section><h2>Guardar para imprimir</h2>
-<button class="pri" id="m">Guardar macho (STL)</button><button class="pri" id="f">Guardar fêmea (STL)</button>
-<p id="msg" role="status"></p>
-<small>Sugestão: camada 0,12 mm, 4 paredes, 40% de preenchimento, placas deitadas. Papel de algodão de 300 g, ligeiramente úmido, marca melhor. Pressione com um rolo ou grampos, com as placas entre duas tábuas.</small></section>
-</div></main>
+<aside class="l"><section><h2>Arte</h2><input type="file" id="file" accept=".svg,image/svg+xml" aria-label="Arte em SVG"><label style="display:block"><input type="checkbox" id="white" checked> Ignorar partes brancas</label></section>
+<section><h2>Posição</h2><div class="ic" id="al"></div><div id="pos"></div></section>
+<section><h2>Fotos do cartão</h2><label>Frente<input type="file" id="photo" accept="image/*"></label><button id="nophoto" hidden>Remover foto da frente</button><label>Verso<input type="file" id="photob" accept="image/*"></label><button id="nophotob" hidden>Remover foto do verso</button><p id="ratio" role="status"></p><button id="fit" hidden>Ajustar cartão à foto</button></section></aside>
+<div class="c"><div><section><canvas id="flat"></canvas><small>Arraste a arte para posicionar.</small></section></div>
+<div class="pair"><section><h2>Frente (alto-relevo)</h2><canvas id="paper"></canvas></section><section><h2>Verso (baixo-relevo)</h2><canvas id="paperb"></canvas></section></div>
+<div><section><h2>Placas em 3D</h2><canvas id="view" height="300"></canvas><small>Arraste para girar. Roda do mouse ou pinça para aproximar.</small><div class="z"><button id="zo" aria-label="Afastar">−</button><button id="zr">Repor vista</button><button id="zi" aria-label="Aproximar">+</button></div></section></div></div>
+<aside class="rt"><section><h2>Medidas (mm)</h2><div id="dim"></div></section>
+<section><h2>Guardar para imprimir</h2><label>Formato<select id="fmt"><option value="stl">STL</option><option value="3mf">3MF</option><option value="obj">OBJ</option></select></label><button class="pri" id="m">Guardar macho</button><button class="pri" id="f">Guardar fêmea</button><p id="msg" role="status"></p><small>Camada 0,12 mm, 100% de preenchimento, placas deitadas e sem suportes.</small></section></aside></main>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 const $=id=>document.getElementById(id);
-const P={w:60,x:0,y:0,rot:0,cw:85,ch:55,h:0.8,gap:0.3,base:2};
+const P={w:60,x:0,y:0,rot:0,cw:85,ch:55,h:0.8,gap:0.3,base:2,edge:.3};
 function thumb(k){const [i,o]=$('s_'+k).querySelector('.sl').children,p=(i.value-i.min)/(i.max-i.min);o.textContent=+i.value;o.style.left=`calc(${p*100}% - ${p*30}px)`}
 function sliders(box,list){for(const [k,n,a,b,s] of list){const l=document.createElement('label');l.id='s_'+k;l.innerHTML=`${n}<span class="sl"><input type="range" min="${a}" max="${b}" step="${s}" value="${P[k]}"><b></b></span>`;$(box).append(l);l.querySelector('input').oninput=e=>{P[k]=+e.target.value;thumb(k);update()};thumb(k)}}
-sliders('pos',[['w','Largura',5,100,.5],['x','Horizontal',-42,42,.5],['y','Vertical',-30,30,.5],['rot','Rotação °',-180,180,1]]);
-sliders('dim',[['h','Altura do relevo',.4,1.4,.1],['gap','Folga',.1,.6,.05],['base','Espessura',2,4,.2],['cw','Cartão largura',70,100,.5],['ch','Cartão altura',40,65,.5]]);
+sliders('pos',[['w','Largura',5,100,.5],['x','Horizontal',-50,50,.5],['y','Vertical',-50,50,.5],['rot','Rotação °',-180,180,1]]);
+sliders('dim',[['h','Altura do relevo',.4,1.4,.1],['gap','Folga',.1,.6,.05],['edge','Borda suave',0,.6,.05],['base','Espessura',2,4,.2],['cw','Cartão largura',40,100,.1],['ch','Cartão altura',40,100,.1]]);
 
 // arte inicial de exemplo, até carregar um SVG
 let art=document.createElement('canvas');art.width=900;art.height=240;
@@ -68,15 +70,18 @@ $('white').onchange=load;
 const LIP=4;
 let photo=null;
 let photoBack=null;
-function card(g,W,H,img=photo){g.fillStyle='#f7f6f2';g.fillRect(0,0,W,H);if(img){const k=Math.max(W/img.width,H/img.height);g.drawImage(img,(W-img.width*k)/2,(H-img.height*k)/2,img.width*k,img.height*k)}}
+const off=(img,W,H)=>Math.abs(img.width/img.height/(W/H)-1);
+function card(g,W,H,img=photo){g.fillStyle='#fff';g.fillRect(0,0,W,H);if(!img)return;g.imageSmoothingQuality='high';if(off(img,W,H)<.02){g.drawImage(img,0,0,W,H);return}const k=Math.min(W/img.width,H/img.height);g.drawImage(img,(W-img.width*k)/2,(H-img.height*k)/2,img.width*k,img.height*k)}
+function ratio(){const bad=photo&&off(photo,P.cw,P.ch)>=.02;$('fit').hidden=!bad;$('ratio').textContent=bad?`A foto tem proporção ${(photo.width/photo.height).toFixed(2)} e o cartão ${(P.cw/P.ch).toFixed(2)}. Ela aparece inteira, com margens.`:''}
+$('fit').onclick=()=>{setP('ch',P.cw*photo.height/photo.width);update()};
 function draw(g,s,W,H){g.save();g.translate((W/2+P.x)*s,(H/2-P.y)*s);g.rotate(P.rot*Math.PI/180);const w=P.w*s,h=w*art.height/art.width;g.drawImage(art,-w/2,-h/2,w,h);g.restore()}
-function flat(){const c=$('flat'),k=10;c.width=P.cw*k;c.height=P.ch*k;const g=c.getContext('2d');card(g,c.width,c.height);
+function flat(){const c=$('flat'),k=20;c.width=P.cw*k;c.height=P.ch*k;const g=c.getContext('2d');card(g,c.width,c.height);
 const t=document.createElement('canvas');t.width=c.width;t.height=c.height;const q=t.getContext('2d');draw(q,k,P.cw,P.ch);q.globalCompositeOperation='source-in';q.fillStyle='#2149ff';q.fillRect(0,0,t.width,t.height);g.globalAlpha=photo?.65:1;g.drawImage(t,0,0)}
 function blur(h,w,n,r){for(const [len,lines,step,line] of [[w,n,1,w],[n,w,w,1]]){const t=new Float32Array(len);for(let l=0;l<lines;l++){let sum=0;for(let i=0;i<len;i++)t[i]=h[l*line+i*step];for(let i=-r;i<=r;i++)sum+=t[Math.min(len-1,Math.max(0,i))];for(let i=0;i<len;i++){h[l*line+i*step]=sum/(2*r+1);sum+=t[Math.min(len-1,i+r+1)]-t[Math.max(0,i-r)]}}}}
 function paper(){face('paper',photo,1);face('paperb',photoBack,-1)}
-function face(id,img,dir){const c=$(id),k=10,w=c.width=Math.round(P.cw*k),n=c.height=Math.round(P.ch*k),g=c.getContext('2d',{willReadFrequently:true});
+function face(id,img,dir){const c=$(id),k=24,w=c.width=Math.round(P.cw*k),n=c.height=Math.round(P.ch*k),g=c.getContext('2d',{willReadFrequently:true});
 const t=document.createElement('canvas');t.width=w;t.height=n;const q=t.getContext('2d',{willReadFrequently:true});if(dir<0){q.translate(w,0);q.scale(-1,1)}draw(q,k,P.cw,P.ch);const a=q.getImageData(0,0,w,n).data,h=new Float32Array(w*n);for(let i=0;i<h.length;i++)h[i]=a[i*4+3]/255;
-blur(h,w,n,2);blur(h,w,n,2);card(g,w,n,img);const im=g.getImageData(0,0,w,n),d=im.data,o=3*w+3,f=60+60*P.h;
+const br=1+Math.round(P.edge*10);blur(h,w,n,br);blur(h,w,n,br);card(g,w,n,img);g.fillStyle='rgba(120,112,95,.09)';g.fillRect(0,0,w,n);const im=g.getImageData(0,0,w,n),d=im.data,o=7*w+7,f=60+60*P.h;
 for(let i=0;i<h.length;i++){const v=(h[Math.min(h.length-1,i+o)]-h[Math.max(0,i-o)])*f*dir+h[i]*5*dir;for(let j=0;j<3;j++)d[i*4+j]+=v}g.putImageData(im,0,0)}
 $('photo').onchange=e=>{const f=e.target.files[0];if(!f)return;const rd=new FileReader();rd.onload=()=>{const im=new Image();im.onload=()=>{photo=im;$('nophoto').hidden=false;update()};im.onerror=()=>$('msg').textContent='Não consegui abrir a foto. Tente JPG ou PNG.';im.src=rd.result};rd.readAsDataURL(f)};
 $('photob').onchange=e=>{const f=e.target.files[0];if(!f)return;const rd=new FileReader();rd.onload=()=>{const im=new Image();im.onload=()=>{photoBack=im;$('nophotob').hidden=false;update()};im.onerror=()=>$('msg').textContent='Não consegui abrir a foto. Tente JPG ou PNG.';im.src=rd.result};rd.readAsDataURL(f)};
@@ -100,7 +105,7 @@ g.save();g.beginPath();g.rect(0,0,P.cw/fr,P.ch/fr);g.clip();draw(g,1/fr,P.cw,P.c
 const px=g.getImageData(0,0,fx,fy).data,m=new Uint8Array(fx*fy);for(let i=0;i<m.length;i++)m[i]=px[i*4+3]>127?1:0;
 const d=dist(m,fx,fy,female?1:0),z=new Float32Array(nx*ny),deep=Math.min(P.h+.2,P.base-.6);
 for(let j=0;j<ny;j++)for(let i=0;i<nx;i++){const sx=(female?nx-1-i:i)*K;let v=0;
-for(let b=-2;b<=2;b++)for(let a=-2;a<=2;a++){const q=d[Math.min(fy-1,Math.max(0,j*K+b))*fx+Math.min(fx-1,Math.max(0,sx+a))]*fr;v+=female?-deep*Math.max(0,Math.min(1,(P.gap+.3-q)/.3)):P.h*Math.min(1,q/.3)}v/=25;
+const e=Math.max(P.edge,.001),R=P.edge<.1?1:2;for(let b=-R;b<=R;b++)for(let a=-R;a<=R;a++){const q=d[Math.min(fy-1,Math.max(0,j*K+b))*fx+Math.min(fx-1,Math.max(0,sx+a))]*fr;v+=female?-deep*Math.max(0,Math.min(1,(P.gap+e-q)/e)):P.h*Math.min(1,q/e)}v/=(2*R+1)**2;
 if(!female&&(i*res>P.cw+.01||j*res>P.ch+.01))v=3;
 z[j*nx+i]=P.base+v}
 return{nx,ny,z,res,W,H}}
@@ -113,10 +118,22 @@ return out}
 function stl(t){const n=t.length/3,v=new DataView(new ArrayBuffer(84+n*50));v.setUint32(80,n,true);let o=84;
 for(let i=0;i<t.length;i+=3){o+=12;for(let k=0;k<3;k++)for(const c of t[i+k]){v.setFloat32(o,c,true);o+=4}o+=2}return v.buffer}
 
+function mesh(t){const ids=new Map(),v=[],f=[];for(let i=0;i<t.length;i+=3)f.push([0,1,2].map(k=>{const p=t[i+k].map(n=>+n.toFixed(3)),key=p.join(' ');let n=ids.get(key);if(n===undefined){n=v.push(p)-1;ids.set(key,n)}return n}));return{v,f}}
+const obj=t=>{const{v,f}=mesh(t);return new Blob([v.map(p=>'v '+p.join(' ')+'\n').join(''),f.map(q=>'f '+q.map(n=>n+1).join(' ')+'\n').join('')])};
+function zip(files){const T=new Uint32Array(256).map((_,n)=>{for(let k=0;k<8;k++)n=n&1?0xedb88320^(n>>>1):n>>>1;return n}),parts=[],dir=[];let off=0,size=0;
+const head=a=>{const d=new DataView(new ArrayBuffer(a.reduce((s,x)=>s+x[0],0)));let o=0;for(const [n,x] of a){n===2?d.setUint16(o,x,true):d.setUint32(o,x,true);o+=n}return d.buffer};
+for(const [name,text] of files){const nm=new TextEncoder().encode(name),data=new TextEncoder().encode(text);let c=-1;for(const b of data)c=T[(c^b)&255]^(c>>>8);c=(c^-1)>>>0;
+const info=[[2,20],[2,0],[2,0],[2,0],[2,33],[4,c],[4,data.length],[4,data.length],[2,nm.length],[2,0]];
+parts.push(head([[4,0x04034b50],...info]),nm,data);dir.push(head([[4,0x02014b50],[2,20],...info,[2,0],[2,0],[2,0],[4,0],[4,off]]),nm);off+=30+nm.length+data.length;size+=46+nm.length}
+return new Blob([...parts,...dir,head([[4,0x06054b50],[2,0],[2,0],[2,files.length],[2,files.length],[4,size],[4,off],[2,0]])])}
+function mf3(t){const{v,f}=mesh(t),x='<?xml version="1.0" encoding="UTF-8"?>';return zip([
+['[Content_Types].xml',x+'<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="model" ContentType="application/vnd.ms-package.3dmanufacturing-3dmodel+xml"/></Types>'],
+['_rels/.rels',x+'<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Target="/3D/3dmodel.model" Id="r0" Type="http://schemas.microsoft.com/3dmanufacturing/2013/01/3dmodel"/></Relationships>'],
+['3D/3dmodel.model',x+'<model unit="millimeter" xmlns="http://schemas.microsoft.com/3dmanufacturing/core/2015/02"><resources><object id="1" type="model"><mesh><vertices>'+v.map(p=>`<vertex x="${p[0]}" y="${p[1]}" z="${p[2]}"/>`).join('')+'</vertices><triangles>'+f.map(q=>`<triangle v1="${q[0]}" v2="${q[1]}" v3="${q[2]}"/>`).join('')+'</triangles></mesh></object></resources><build><item objectid="1"/></build></model>']])}
 let scene,cam,ren,group,zoom=1;
 try{ren=new THREE.WebGLRenderer({canvas:$('view'),antialias:true,alpha:true});scene=new THREE.Scene();cam=new THREE.PerspectiveCamera(35,1,1,1000);cam.position.set(0,-170,210);cam.lookAt(0,0,0);
 const l=new THREE.DirectionalLight(0xffffff,.75);l.position.set(-60,40,50);scene.add(l,new THREE.AmbientLight(0xffffff,.45));group=new THREE.Group();scene.add(group)}catch(e){$('view').style.display='none'}
-function render(){if(!ren)return;const w=$('view').clientWidth;ren.setPixelRatio(Math.min(2,devicePixelRatio));ren.setSize(w,300,false);cam.aspect=w/300;cam.zoom=Math.min(1,w/420)*zoom;cam.updateProjectionMatrix();ren.render(scene,cam)}
+function render(){if(!ren)return;const w=$('view').clientWidth;ren.setPixelRatio(Math.min(2,devicePixelRatio));const vh=Math.round(Math.min(480,Math.max(300,w*.6)));ren.setSize(w,vh,false);cam.aspect=w/vh;cam.zoom=Math.min(1,w/420)*zoom;cam.updateProjectionMatrix();ren.render(scene,cam)}
 function three(){if(!ren)return;group.children.forEach(m=>m.geometry.dispose());group.clear();
 [false,true].forEach((fem,k)=>{const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(tris(field(fem,.2)).flat(),3));g.computeVertexNormals();const m=new THREE.Mesh(g,new THREE.MeshLambertMaterial({color:0xf2cf00}));m.position.y=k?-(P.ch/2+4):P.ch/2+4;group.add(m)});render()}
 const pts=new Map(),vc=$('view');
@@ -130,11 +147,11 @@ vc.onpointerup=vc.onpointercancel=e=>pts.delete(e.pointerId);
 vc.addEventListener('wheel',e=>{e.preventDefault();zoomBy(Math.exp(-e.deltaY*.002))},{passive:false});
 $('zi').onclick=()=>zoomBy(1.4);$('zo').onclick=()=>zoomBy(1/1.4);
 $('zr').onclick=()=>{zoom=1;if(group){group.rotation.set(0,0,0);group.position.set(0,0,0)}render()};
-let timer;function update(){flat();clearTimeout(timer);timer=setTimeout(()=>{paper();three()},180)}
+let timer;function update(){ratio();flat();clearTimeout(timer);timer=setTimeout(()=>{paper();three()},180)}
 
 let dl=null;$('m').disabled=$('f').disabled=true;
 (async()=>{dl=window.claude?.use?await window.claude.use('downloads'):{save:async({filename,data})=>{const l=document.createElement('a');l.href=URL.createObjectURL(new Blob([data],{type:'model/stl'}));l.download=filename;document.body.append(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(l.href),60000)}};if(dl)$('m').disabled=$('f').disabled=false;else $('msg').textContent='Não é possível guardar arquivos nesta visualização. Abra a página publicada no Claude, com a sua conta.'})();
-for(const [id,fem,name] of [['m',false,'placa-macho.stl'],['f',true,'placa-femea.stl']])$(id).onclick=async()=>{$('msg').textContent='Gerando o STL…';await new Promise(r=>setTimeout(r,50));
-try{await dl.save({filename:name,data:stl(tris(field(fem,.15)))});$('msg').textContent='Guardado: '+name}catch(e){$('msg').textContent=e.code==='declined'?'Download cancelado.':'Não foi possível guardar ('+e.code+'). Tente num computador.'}};
+for(const [id,fem,name] of [['m',false,'placa-macho'],['f',true,'placa-femea']])$(id).onclick=async()=>{$('msg').textContent='Gerando o arquivo…';await new Promise(r=>setTimeout(r,50));
+try{const fmt=$('fmt').value,t=tris(field(fem,.15));let data=fmt==='stl'?stl(t):fmt==='3mf'?mf3(t):obj(t),file=name+'.'+fmt;if(fmt==='obj'&&window.claude){data=zip([[file,await data.text()]]);file=name+'-obj.zip'}await dl.save({filename:file,data});$('msg').textContent='Guardado: '+file}catch(e){$('msg').textContent=e.code==='declined'?'Download cancelado.':'Não foi possível guardar ('+e.code+'). Tente num computador.'}};
 addEventListener('resize',render);update();
 </script></body></html>
